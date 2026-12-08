@@ -60,6 +60,29 @@ export function TopBar() {
   );
 }
 
+const SHORT: Record<string, string> = {
+  "/": "Tổng quan",
+  "/sessions": "Buổi",
+  "/payments": "Thanh toán",
+  "/people": "Bạn bè",
+  "/import": "Nhập",
+};
+
+/** Thanh tab cố định ở đáy màn hình, chỉ hiện trên điện thoại/máy tính bảng. */
+export function BottomNav() {
+  const path = usePathname();
+  return (
+    <nav className="bottomnav no-print">
+      {TABS.map(([href]) => (
+        <Link key={href} href={href} className={isOn(path, href) ? "on" : ""}>
+          {ICONS[href]}
+          <span>{SHORT[href]}</span>
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
 export function SideBar() {
   const path = usePathname();
   return (

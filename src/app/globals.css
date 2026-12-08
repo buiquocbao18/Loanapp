@@ -208,11 +208,55 @@ td.intr, th.intr { border-radius: 8px; }
 .bill h3 { font-size: 12.5px; font-weight: 600; margin: 20px 0 8px; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); }
 .bill .tot { display: flex; justify-content: space-between; align-items: center; font-size: 19px; font-weight: 700; padding: 14px 18px; margin-top: 12px; background: #f5f6f8; border-radius: 18px; }
 
+/* ---------- thanh tab đáy (điện thoại) ---------- */
+.bottomnav { display: none; }
+@media (max-width: 1023px) {
+  .bottomnav {
+    display: flex; position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 40; background: #fff; border-radius: 26px; padding: 6px;
+    box-shadow: 0 8px 28px rgba(17, 24, 39, .16);
+  }
+  .bottomnav a {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 7px 2px; border-radius: 20px; color: #6b7180; text-decoration: none; font-size: 11px; font-weight: 500;
+  }
+  .bottomnav a.on { background: var(--acc); color: #fff; font-weight: 600; }
+  .app-shell { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .navpill { display: none; }          /* đã có thanh tab ở đáy */
+  .topbar .grow-mid { display: none; }
+}
+
 @media (max-width: 640px) {
-  .card { padding: 16px; border-radius: 22px; }
-  .page-title { font-size: 26px; }
-  .topbar { border-radius: 28px; flex-wrap: wrap; }
-  .chart { height: 220px; }
+  body { font-size: 15px; }
+  .app-shell { padding-left: 10px !important; padding-right: 10px !important; }
+  .card { padding: 14px; border-radius: 22px; }
+  .page-title { font-size: 24px; }
+  .topbar { padding: 8px 10px 8px 14px; }
+  .brand { font-size: 18px; flex: 1; }
+  .brand i { width: 34px; height: 34px; }
+  .chart { height: 210px; }
+  .big { font-size: 28px; }
+  .gcard .amt { font-size: 26px; }
+  .stat b { font-size: 18px; }
+
+  /* ô nhập >= 16px để iPhone không tự phóng to */
+  .input, input, select, textarea { font-size: 16px; }
+  .row { gap: 10px; }
+  .row label { flex: 1 1 140px; }
+  .row .input { width: 100%; }
+  .share { flex-wrap: wrap; }
+  .share input { width: 100%; flex: 1 1 130px; }
+  .btn { padding: 11px 16px; }
+  .btn.sm { padding: 8px 12px; }
+
+  /* bảng: ẩn cột phụ, giữ cột quan trọng */
+  .hm { display: none; }
+  .tbl th, .tbl td { padding: 10px 6px; }
+
+  /* bill gần như toàn màn hình */
+  .bill-overlay { padding: 8px; }
+  .bill { padding: 18px; border-radius: 22px; }
+  .bill h2 { font-size: 19px; }
 }
 
 @media print {

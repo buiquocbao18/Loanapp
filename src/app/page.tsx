@@ -211,8 +211,8 @@ export default function Overview() {
             <table className="tbl">
               <thead>
                 <tr>
-                  <th>Tên</th><th className="n">Tổng nợ</th><th className="n">Đã trả</th><th className="n">Còn nợ</th>
-                  <th className="n">Lãi tham khảo</th><th>Tiến độ</th><th className="no-print" />
+                  <th>Tên</th><th className="n hm">Tổng nợ</th><th className="n hm">Đã trả</th><th className="n">Còn nợ</th>
+                  <th className="n hm">Lãi tham khảo</th><th className="hm">Tiến độ</th><th className="no-print" />
                 </tr>
               </thead>
               <tbody>
@@ -225,13 +225,13 @@ export default function Overview() {
                           <div>{p.name}<div className="mut text-xs font-normal">{l.last ? "Trả gần nhất " + fmtDate(l.last) : "Chưa trả lần nào"}</div></div>
                         </div>
                       </td>
-                      <td className="n">{money(l.totalDebt)}</td>
-                      <td className="n ok">{money(l.paidTotal)}</td>
+                      <td className="n hm">{money(l.totalDebt)}</td>
+                      <td className="n ok hm">{money(l.paidTotal)}</td>
                       <td className={`n ${l.balance > 0 ? "debt" : "ok"}`}>
                         {l.balance > 0 ? money(l.balance) : l.balance < 0 ? "Dư " + money(-l.balance) : "Hết nợ ✓"}
                       </td>
-                      <td className="n intr">{money(l.interest)}</td>
-                      <td><div className="bar"><i style={{ width: pc + "%" }} /></div></td>
+                      <td className="n intr hm">{money(l.interest)}</td>
+                      <td className="hm"><div className="bar"><i style={{ width: pc + "%" }} /></div></td>
                       <td className="n no-print">
                         <button className="btn sec sm" onClick={(e) => { e.stopPropagation(); setBill(p.id); }}>🧾 Bill</button>
                       </td>
@@ -240,11 +240,11 @@ export default function Overview() {
                 })}
                 <tr>
                   <td><b>Cộng</b></td>
-                  <td className="n"><b>{money(tot)}</b></td>
-                  <td className="n ok">{money(paid)}</td>
+                  <td className="n hm"><b>{money(tot)}</b></td>
+                  <td className="n ok hm">{money(paid)}</td>
                   <td className="n debt">{money(owe)}</td>
-                  <td className="n mut">—</td>
-                  <td /><td />
+                  <td className="n mut hm">—</td>
+                  <td className="hm" /><td />
                 </tr>
               </tbody>
             </table>

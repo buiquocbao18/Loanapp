@@ -1,9 +1,16 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
 import AuthGate from "@/components/AuthGate";
 import { DataProvider } from "@/lib/data";
-import { SideBar, TopBar } from "@/components/Nav";
+import { BottomNav, SideBar, TopBar } from "@/components/Nav";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#e9eaee",
+};
 
 const font = Be_Vietnam_Pro({
   weight: ["400", "500", "600", "700"],
@@ -28,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <SideBar />
                 <main className="min-w-0 flex-1">{children}</main>
               </div>
+              <BottomNav />
             </div>
           </DataProvider>
         </AuthGate>
