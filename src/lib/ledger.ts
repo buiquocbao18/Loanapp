@@ -62,7 +62,7 @@ const dayDiff = (a: number, b: number) =>
 /**
  * Sổ nợ của một người.
  * - Tiền trả được trừ vào các buổi cũ nhất trước (tiền trả dư giữ lại để trừ buổi sau).
- * - Lãi đơn theo ngày: ratePct / 100 / 30 mỗi ngày trên số gốc còn nợ.
+ * - Lãi đơn theo ngày: ratePct / 100 / 365 mỗi ngày trên số gốc còn nợ.
  */
 export function buildLedger(
   debtorId: string,
@@ -147,7 +147,7 @@ export function buildLedger(
     e.run = run;
   }
 
-  const r = ratePct / 100 / 30;
+  const r = ratePct / 100 / 365;
   for (const d of debts) {
     d.left = d.amount - d.paid;
     let bal = d.amount;

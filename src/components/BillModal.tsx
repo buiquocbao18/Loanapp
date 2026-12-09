@@ -32,7 +32,7 @@ export default function BillModal({ debtorId, onClose }: { debtorId: string; onC
       for (const p of l.pays) t += `• ${fmtDT(p.paid_at)}: −${money(p.amount)}\n`;
     }
     t += `\nTỔNG CÒN NỢ: ${money(Math.max(0, l.balance))}`;
-    if (showInterest) t += `\nLãi tham khảo (${rate}%/tháng): ${money(l.interest)}`;
+    if (showInterest) t += `\nLãi tham khảo (${rate}%/năm): ${money(l.interest)}`;
     navigator.clipboard
       ?.writeText(t)
       .then(() => alert("Đã sao chép, bạn dán vào Zalo/Messenger được."))
@@ -47,7 +47,7 @@ export default function BillModal({ debtorId, onClose }: { debtorId: string; onC
             <input type="checkbox" checked={onlyOpen} onChange={(e) => setOnlyOpen(e.target.checked)} /> Chỉ hiện khoản còn nợ
           </label>
           <label style={{ flexDirection: "row", alignItems: "center" }}>
-            <input type="checkbox" checked={showInterest} onChange={(e) => setShowInterest(e.target.checked)} /> Hiện lãi {rate}%/tháng
+            <input type="checkbox" checked={showInterest} onChange={(e) => setShowInterest(e.target.checked)} /> Hiện lãi {rate}%/năm
           </label>
           <span style={{ flex: 1 }} />
           <button className="btn sec sm" onClick={copy}>📋 Sao chép chữ</button>
@@ -112,7 +112,7 @@ export default function BillModal({ debtorId, onClose }: { debtorId: string; onC
         {l.balance < 0 && <div className="mut">Bạn đã trả dư {money(-l.balance)}.</div>}
         {showInterest && (
           <div style={{ display: "flex", justifyContent: "space-between", color: "#8a5a00" }}>
-            <span>Lãi tham khảo ({rate}%/tháng, tính theo ngày)</span>
+            <span>Lãi tham khảo ({rate}%/năm, tính theo ngày)</span>
             <b>{money(l.interest)}</b>
           </div>
         )}

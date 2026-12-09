@@ -31,7 +31,7 @@ export default function PersonPage() {
         <div className="stat violet"><small><span className="ico">💰</span>Tổng nợ ({l.debts.length} buổi)</small><b>{money(l.totalDebt)}</b></div>
         <div className="stat green"><small><span className="ico">✅</span>Đã trả ({l.pays.length} lần)</small><b className="ok">{money(l.paidTotal)}</b></div>
         <div className="stat rose"><small><span className="ico">⏳</span>{l.balance < 0 ? "Trả dư" : "Còn nợ"}</small><b className={l.balance > 0 ? "debt" : "ok"}>{money(Math.abs(l.balance))}</b></div>
-        <div className="stat amber"><small><span className="ico">📈</span>Lãi tham khảo ({rate}%/tháng)</small><b style={{ color: "var(--amber)" }}>{money(l.interest)}</b></div>
+        <div className="stat amber"><small><span className="ico">📈</span>Lãi tham khảo ({rate}%/năm)</small><b style={{ color: "var(--amber)" }}>{money(l.interest)}</b></div>
       </div>
 
       <div className="card scroll">

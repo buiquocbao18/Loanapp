@@ -181,7 +181,7 @@ export default function Overview() {
                   }
                 }}
               />
-              %/tháng
+              %/năm
             </label>
           </div>
           <div className="softbox" style={{ maxHeight: 190, overflowY: "auto" }}>
@@ -195,7 +195,7 @@ export default function Overview() {
             ) : <div className="mut text-sm">Không ai còn nợ 🎉</div>}
           </div>
           <p className="mut mt-3 text-xs">
-            Lãi tính riêng cho từng người: lãi đơn theo ngày (lãi/tháng ÷ 30 × số ngày) trên số gốc người đó còn nợ, đến hôm nay.
+            Lãi tính riêng cho từng người: lãi đơn theo ngày (lãi/năm ÷ 365 × số ngày nợ) trên số gốc người đó còn nợ, đến hôm nay.
           </p>
         </section>
 
